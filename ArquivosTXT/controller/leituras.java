@@ -1,15 +1,14 @@
 package ArquivosTXT.controller;
 
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.*;
 import java.util.Scanner;
 
 public class leituras {
+    form form1 = new form();
     public void leitura1(){
         File file = new File("C:\\GitHub\\TesteJava\\ArquivosTXT\\files\\nomes.txt");
         Scanner scan = null;
+
         try {
             scan = new Scanner(file);
             while (scan.hasNextLine()) {
@@ -47,7 +46,7 @@ public class leituras {
         } catch (IOException e) {
             System.out.println("Error: "+ e.getMessage());
         }
-        finally {
+        finally { // fechamento manual
             try {
                 if (br != null){
                     br.close();
@@ -61,5 +60,34 @@ public class leituras {
         }
         System.out.println();
         System.out.println();
-}}
+}
+    public void leitura3(){
+            String path = "C:\\GitHub\\TesteJava\\ArquivosTXT\\files\\nomes.txt";
+
+            try (BufferedReader br = new BufferedReader( new FileReader(path))) {
+
+                String line = br.readLine();
+
+                while (line != null){
+                    System.out.println(line);
+                    line = br.readLine();
+                }
+            } catch (IOException e) {
+                System.out.println("Error: "+ e.getMessage());
+            }
+            System.out.println();
+            System.out.println();
+    }
+    public void insertTXT(String novoNome){
+        String path = "C:\\GitHub\\TesteJava\\ArquivosTXT\\files\\nomes.txt";
+
+        try (BufferedWriter bw = new BufferedWriter( new FileWriter(path,true))) {
+                bw.write(novoNome);
+                bw.newLine();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        System.out.println();
+        System.out.println();
+    }}
 
