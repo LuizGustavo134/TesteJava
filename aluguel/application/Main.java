@@ -40,7 +40,7 @@ public class Main {
                    System.out.println("digite uma opção valida!");
                 }
         // Trantando completamente o erro sem interromper o loop
-        }catch (InputMismatchException e){
+        }catch (InputMismatchException e){ // opção invalida
                 scan.nextLine();
                 //Alerta e guia o usuário
                 System.out.println("digite uma opção valida!");
